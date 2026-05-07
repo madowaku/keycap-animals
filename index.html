@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keycap Animals</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Desktop companion MVP</p>
+          <h1>Keycap Animals</h1>
+        </div>
+        <div class="status-strip" aria-live="polite">
+          <span id="todayLabel"></span>
+          <span id="totalCount">0 taps</span>
+          <span id="lastKey">Ready</span>
+        </div>
+      </header>
+
+      <section class="control-band" aria-label="入力サウンド設定">
+        <div class="sound-controls">
+          <label for="soundMode">Sound Lab</label>
+          <select id="soundMode">
+            <option value="animal">Animal</option>
+            <option value="mechanical">Mechanical</option>
+            <option value="puni">Puni</option>
+            <option value="cyber">Cyber</option>
+            <option value="pentatonic">Pentatonic</option>
+          </select>
+          <label for="volume">Volume</label>
+          <input id="volume" type="range" min="0" max="100" value="38" />
+          <label class="toggle">
+            <input id="muteSound" type="checkbox" />
+            <span>Mute</span>
+          </label>
+        </div>
+        <div class="action-controls">
+          <button id="resetToday" type="button">Reset today</button>
+          <button id="resetAll" type="button">Reset all</button>
+        </div>
+      </section>
+
+      <section class="dashboard">
+        <aside class="panel top-panel" aria-labelledby="topTitle">
+          <div class="panel-heading">
+            <p class="eyebrow">Today</p>
+            <h2 id="topTitle">よく遊んだ動物たち Top 5</h2>
+          </div>
+          <ol id="topList" class="top-list"></ol>
+        </aside>
+
+        <section class="garden-wrap" aria-label="Keycap animals garden">
+          <div id="animalGrid" class="animal-grid"></div>
+        </section>
+
+        <aside class="panel detail-panel" aria-labelledby="detailTitle">
+          <div class="panel-heading">
+            <p class="eyebrow">Selected</p>
+            <h2 id="detailTitle">A / Alpaca</h2>
+          </div>
+          <div id="detailAnimal" class="detail-animal"></div>
+          <dl class="stats-list">
+            <div>
+              <dt>今日</dt>
+              <dd id="detailToday">0</dd>
+            </div>
+            <div>
+              <dt>累計</dt>
+              <dd id="detailTotal">0</dd>
+            </div>
+            <div>
+              <dt>状態</dt>
+              <dd id="detailState">sleepy</dd>
+            </div>
+          </dl>
+          <p id="detailMotion" class="motion-note"></p>
+        </aside>
+      </section>
+
+      <section class="x-section" aria-labelledby="xTitle">
+        <div class="panel-heading">
+          <p class="eyebrow">Custom key</p>
+          <h2 id="xTitle">Xアニマル</h2>
+        </div>
+        <div class="x-layout">
+          <div id="xPreview" class="x-preview"></div>
+          <form id="xForm" class="x-form">
+            <label>
+              Name
+              <input id="xName" maxlength="18" autocomplete="off" />
+            </label>
+            <label>
+              Base style
+              <select id="xBaseType"></select>
+            </label>
+            <label>
+              Base color
+              <select id="xBaseColor"></select>
+            </label>
+            <label>
+              Accent
+              <select id="xAccentColor"></select>
+            </label>
+            <label>
+              Face
+              <select id="xFace"></select>
+            </label>
+            <label>
+              Motion
+              <select id="xMotion"></select>
+            </label>
+            <div class="form-actions">
+              <button type="submit">Save X</button>
+              <button id="resetX" type="button">Reset X look</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
